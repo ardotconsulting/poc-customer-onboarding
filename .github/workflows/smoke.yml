@@ -26,6 +26,7 @@ jobs:
         run: docker build -t poc .
 
       - name: Start and wait for it to answer
+        env:
         run: |
           docker run -d --name poc -p 8080:80 poc
           for i in $(seq 1 60); do
